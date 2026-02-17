@@ -3,3 +3,5 @@
 target/
 dbt_packages/
 logs/
+taxi_rides_ny/
+dbt_internal_packages/

@@ -6,6 +6,9 @@ name: 'my_new_project'
 version: '1.0.0'
 config-version: 2
 
+dbt-cloud:
+  project-id: 70471823552017
+  
 # This setting configures which "profile" dbt uses for this project.
 profile: 'default'
 
@@ -24,7 +27,12 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
 
-
+# Project-level variables
+vars:
+  # Date range for dev environment sampling
+  dev_start_date: '2019-01-01'
+  dev_end_date: '2019-02-01'
+  
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
@@ -38,5 +46,9 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   my_new_project:
     # Applies to all files under models/example/
-    example:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
       +materialized: table
